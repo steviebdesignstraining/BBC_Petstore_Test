@@ -1,0 +1,38 @@
+{
+  "name": "bbc-senior-tester-take-home-test",
+  "version": "1.0.0",
+  "description": "BBC Senior Tester Take-home Test",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:reporter": "playwright test --reporter=line",
+    "test:report": "playwright show-report playwright-report",
+    "lint": "echo 'No linting configured'",
+    "typecheck": "tsc --noEmit",
+    "pretest": "npm run typecheck",
+    "perf:load": "k6 run performance-tests/k6/load-test.js --summary-export performance-tests/k6/results/load-summary.json",
+    "perf:stress": "k6 run performance-tests/k6/stress-test.js --summary-export performance-tests/k6/results/stress-summary.json",
+    "perf:security": "k6 run performance-tests/k6/security-test.js --summary-export performance-tests/k6/results/security-summary.json",
+    "perf:performance": "k6 run performance-tests/k6/performance-test.js --summary-export performance-tests/k6/results/performance-summary.json",
+    "perf:all": "npm run perf:load && npm run perf:stress && npm run perf:security && npm run perf:performance",
+    "test:playwright": "playwright test",
+    "perf:html": "node scripts/generate-k6-html.js",
+    "site:build": "node scripts/build-site.js",
+    "ci:run": "npm run test:playwright && npm run perf:all && npm run perf:html && npm run site:build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@faker-js/faker": "^10.1.0",
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^25.0.3"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "ortoni-report": "^4.0.2"
+  }
+}
